@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <meta name="description" content="ASP.NET Core Backend Developer portfolio — RESTful APIs, SQL Server and .NET projects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar" id="nav">
+    <div class="topbar-inner">
+      <a href="#hero" class="brand"><span class="brand-led"></span><span class="host"></span></a>
+      <nav class="routes" id="navLinks">
+        <a href="#about"><b class="m get">GET</b>/about</a>
+        <a href="#skills"><b class="m get">GET</b>/skills</a>
+        <a href="#projects"><b class="m get">GET</b>/projects</a>
+        <a href="#services"><b class="m get">GET</b>/services</a>
+        <a href="#contact"><b class="m post">POST</b>/contact</a>
+      </nav>
+      <button class="menu-btn" id="burger" aria-label="Menu" aria-expanded="false">☰ routes</button>
+    </div>
+    <div class="scroll-progress"></div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <div class="id-row reveal">
+            <figure class="avatar">
+              <img id="avatar" alt="Profile photo" />
+              <figcaption>avatar.jpg</figcaption>
+            </figure>
+            <p class="kicker" id="kicker"></p>
+          </div>
+          <h1 class="hero-name reveal" id="heroName"></h1>
+          <p class="hero-intro reveal" data-bind="heroIntro"></p>
+          <div class="cta reveal">
+            <a href="#projects" class="cmd-btn cmd-primary">&gt; view --projects</a>
+            <a href="#" class="cmd-btn" id="cvBtn" target="_blank" rel="noopener">&gt; download cv.pdf</a>
+          </div>
+        </div>
+
+        <div class="term reveal">
+          <div class="win-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="win-title">bash — <span class="host"></span></span>
+          </div>
+          <div class="term-body" id="term">
+            <div class="tl"><span class="prompt">$</span> <span id="cmd"></span><span class="cursor" id="cmdCursor"></span></div>
+            <div id="resp"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <header class="sec-head reveal"><b class="m get">GET</b><span class="route">/about</span><span class="status">pending…</span></header>
+        <h2 class="sec-title reveal" id="aboutTitle"></h2>
+        <div class="about-grid">
+          <div class="about-text reveal" id="aboutText"></div>
+          <div class="panel reveal">
+            <div class="panel-bar">response headers</div>
+            <ul class="headers" id="aboutInfo"></ul>
+          </div>
+        </div>
+        <div class="metrics-wrap reveal">
+          <div class="panel-bar"><b class="m get">GET</b>/metrics</div>
+          <div class="metrics" id="stats"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <header class="sec-head reveal"><b class="m get">GET</b><span class="route">/skills</span><span class="status">pending…</span></header>
+        <h2 class="sec-title reveal">My technical toolbox</h2>
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <header class="sec-head reveal"><b class="m get">GET</b><span class="route">/projects</span><span class="status">pending…</span></header>
+        <h2 class="sec-title reveal">Selected work I'm proud of</h2>
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <header class="sec-head reveal"><b class="m get">GET</b><span class="route">/services</span><span class="status">pending…</span></header>
+        <h2 class="sec-title reveal">Backend solutions I can build for you</h2>
+        <div class="endpoints reveal" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <header class="sec-head reveal"><b class="m post">POST</b><span class="route">/contact</span><span class="status">pending…</span></header>
+        <h2 class="sec-title reveal">Let's build something great together</h2>
+        <p class="contact-text reveal" id="contactText"></p>
+        <div class="contact-grid">
+          <div class="panel reveal">
+            <div class="panel-bar">request</div>
+            <div class="request" id="contactList"></div>
+          </div>
+          <form class="panel contact-form reveal" id="contactForm">
+            <div class="panel-bar">body · application/json</div>
+            <div class="json-form">
+              <span class="brace">{</span>
+              <label class="jf"><span class="jk"><span class="k">"name"</span>:</span>
+                <input type="text" id="fName" required placeholder="&quot;Your name&quot;" autocomplete="name" />
+              </label>
+              <label class="jf"><span class="jk"><span class="k">"email"</span>:</span>
+                <input type="email" id="fEmail" required placeholder="&quot;you@example.com&quot;" autocomplete="email" />
+              </label>
+              <label class="jf jf-msg"><span class="jk"><span class="k">"message"</span>:</span>
+                <textarea id="fMsg" rows="5" required placeholder="&quot;Tell me about your project…&quot;"></textarea>
+              </label>
+              <span class="brace">}</span>
+            </div>
+            <div class="form-foot">
+              <button type="submit" class="cmd-btn cmd-primary">send request ⏎</button>
+              <p class="form-note" id="formNote"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">↑ top</button>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
